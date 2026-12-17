@@ -10,3 +10,26 @@ class Stack:
 
     def is_empty(self):
         return len(self.items) == 0
+
+
+def balanced(text):
+    stack = Stack()
+
+    matches = {
+        ")": "(",
+        "]": "[",
+        "}": "{"
+    }
+
+    for char in text:
+        if char in "([{":
+            stack.push(char)
+
+        elif char in ")]}":
+            if stack.is_empty():
+                return False
+
+            if stack.pop() != matches[char]:
+                return False
+
+    return stack.is_empty()
